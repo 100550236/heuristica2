@@ -29,8 +29,8 @@ def haversine(lat1, lon1, lat2, lon2):
     dif_lat = lat2 - lat1
     dif_lon = lon2 - lon1
 
-    a = sin(dif_lat / 2)**2 + cos(lat1)*cos(lat2)*sin(dif_lon / 2)**2
-    d = 2*R*math.atan2(sqrt(a), sqrt(1-a))
+    a = math.sin(dif_lat / 2)**2 + math.cos(lat1)*math.cos(lat2)*math.sin(dif_lon / 2)**2
+    d = 2*R*math.atan2(math.sqrt(a), math.sqrt(1-a))
 
     return d
 
