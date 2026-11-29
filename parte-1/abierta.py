@@ -1,17 +1,18 @@
+import heapq
 from estado import Estado
+
 
 class Abierta():
     def __init__(self):
         self.heap = []
 
     def insertar(self, estado):
-        self.heap.append(estado)
-        self.heap.sort()
+        heapq.heappush(self.heap, estado)
 
     def isEmpty(self):
-            return len(self.heap) == 0
+        return len(self.heap) == 0
     
     def extraer_minimo(self):
         if self.isEmpty():
             return None
-        return self.heap.pop(0)
+        return heapq.heappop(self.heap)

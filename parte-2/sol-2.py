@@ -1,8 +1,19 @@
+#!/usr/bin/env python3
 import csv
 import math 
+import sys
 from cerrada import Cerrada
 from estado import Estado
 from abierta import Abierta
+
+if len(sys.argv) != 3:
+    print("Uso: python3 sol-2.py <entrada> <salida>")
+    sys.exit(1)
+
+entrada = sys.argv[1]
+salida = sys.argv[2]
+
+
 
 coordenadas={}
 grafo={}
@@ -12,14 +23,26 @@ with open('vertices.csv', 'r', encoding='utf-8') as csvfile:
         iata = fila["acronym"]
         coordenadas[iata] = (float(fila["latitude_deg"]), float(fila["longitude_deg"]))
         grafo[iata] = {}
+    csvfile.close()
 
 with open('edges.csv', 'r', encoding='utf-8') as csvfile:
     for fila in csv.DictReader(csvfile):
-        origen = fila["origin"]
-        destino = fila["destination"]
+        ori = fila["origin"]
+        dest = fila["destination"]
         distancia = float(fila["haversine_km"])
-        if origen!=destino:
-            grafo[origen][destino] = distancia
+        if ori!=dest:
+            grafo[ori][dest] = distancia
+    csvfile.close()
+
+
+with open(entrada,'r', encoding = 'utf-8') as f:
+    origen = f.readline().strip()
+    destino = f.readline().strip()
+    f.close()
+
+if origen not in grafo or destino not in grafo:
+    print("Error: El aeropuerto de origen o el de destino no existe")
+    sys.exit(1)
 
 def haversine(lat1, lon1, lat2, lon2):
     R = 6371.0088
@@ -65,3 +88,17 @@ def buscar(origen, destino, grafo, coordenadas, usar_heuristica = True):
                 abierta.insertar(nuevo_estado)
 
     return None, None
+
+
+camino, distancia_total=buscar(origen, destino, grafo, coordenadas, usar_heuristica = True)
+if camino is None:
+    print("No existe ruta para ir desde {} hasta {}".format(origen, destino))
+    sys.exit(1)
+
+print(f"{distancia_total:.2f}")
+print(" - ".join(camino))
+
+with open(salida, 'w', encoding='utf-8') as f:
+    f.write(f"{distancia_total:.2f} \n")
+    f.write(" - ".join(camino))
+    f.close()

@@ -1,12 +1,12 @@
 class Estado():
-    def __init__(self, aeropuerto=str, g=int,h=int, f=int, padre=None):
+    def __init__(self, aeropuerto=str, g=int,h=int, padre=None):
         self.aeropuerto = aeropuerto #Codigo IATA
         self.g = g
         self.h = h
-        self.f = self.g * self.h
+        self.f = self.g + self.h
         self.padre = padre
 
-    def __lt__(self, other):
+    def __lt__(self, otro):
         return (self.f, self.h) < (otro.f, otro.h)
 
     def reconstruir_camino(self):
