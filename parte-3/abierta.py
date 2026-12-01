@@ -2,7 +2,7 @@ import heapq
 from estado import Estado
 
 
-class Abierta():
+class Abierta:
     def __init__(self):
         self.heap = []
 
@@ -11,8 +11,11 @@ class Abierta():
 
     def isEmpty(self):
         return len(self.heap) == 0
-    
+
     def extraer_minimo(self):
         if self.isEmpty():
             return None
         return heapq.heappop(self.heap)
+
+    def tamano(self):
+        return len(self.heap)
