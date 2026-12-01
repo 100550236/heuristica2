@@ -1,5 +1,5 @@
 class Estado():
-    def __init__(self, aeropuerto=str, g=int,h=int, padre=None):
+    def __init__(self, aeropuerto:str, g:int,h:int, padre=None):
         self.aeropuerto = aeropuerto #Codigo IATA
         self.g = g
         self.h = h

@@ -99,6 +99,6 @@ print(f"{distancia_total:.2f}")
 print(" - ".join(camino))
 
 with open(salida, 'w', encoding='utf-8') as f:
-    f.write(f"{distancia_total:.2f} \n")
-    f.write(" - ".join(camino))
+    f.write(f"{distancia_total:.2f}\n")
+    f.write(" - ".join(camino) + "\n")
     f.close()
